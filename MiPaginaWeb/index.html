@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aldo Robles - Desarrollo Web Profesional</title>
+<style>
+:root {
+    --color-fondo:#0d0d0d;
+    --color-primario:#007BFF;
+    --color-secundario:#00c6ff;
+    --color-texto:#ffffff;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:'Segoe UI',Arial,sans-serif;background-color:var(--color-fondo);color:var(--color-texto);scroll-behavior:smooth;}
+
+/* ===== Hero Mejorado ===== */
+header{
+  min-height:100vh;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+  background: linear-gradient(-45deg,#0d0d0d,#007BFF,#00c6ff,#0d0d0d);
+  background-size:400% 400%;
+  animation: gradientBG 15s ease infinite;
+  position:relative;
+  overflow:hidden;
+}
+
+@keyframes gradientBG{
+  0%{background-position:0% 50%;}
+  50%{background-position:100% 50%;}
+  100%{background-position:0% 50%;}
+}
+
+header h1{
+  font-size:3em;
+  margin-bottom:15px;
+  color:#fff;
+  text-shadow: 0 0 15px #00c6ff;
+  animation:fadeUp 1s ease forwards;
+}
+
+#hero-subtitle{
+  font-size:1.3em;
+  margin-bottom:10px;
+  color: rgba(255,255,255,0.9);
+  animation:fadeUp 1s 0.3s ease forwards;
+  opacity:0;
+}
+
+.hero-slogan{
+  font-size:1.2em;
+  color: rgba(255,255,255,0.8);
+  margin-top:10px;
+  text-shadow: 0 0 10px rgba(0,198,255,0.3);
+  animation:fadeUp 1s 0.5s ease forwards;
+  opacity:0;
+}
+
+header .btn-contact{
+  display:inline-block;
+  padding:15px 35px;
+  font-size:1.1em;
+  font-weight:bold;
+  background: linear-gradient(135deg,var(--color-primario),var(--color-secundario));
+  color: var(--color-texto); 
+  border-radius:50px; 
+  border:none; 
+  cursor:pointer; 
+  transition: all 0.3s ease; 
+  animation:fadeUp 1s 0.7s ease forwards; 
+  opacity:0;
+}
+header .btn-contact:hover{
+  transform:scale(1.1); 
+  box-shadow:0 0 20px var(--color-secundario);
+}
+
+/* ===== Figuras diagonales visibles ===== */
+.floating-diagonal{
+  position:absolute;
+  border-radius:50%;
+  animation: diagonalMove 15s linear infinite;
+  top:-80px; 
+  left:-80px;
+  z-index:0;
+}
+.floating-diagonal:nth-child(1){width:50px;height:50px;animation-delay:0s;background: rgba(0,198,255,0.4);}
+.floating-diagonal:nth-child(2){width:70px;height:70px;animation-delay:2s;background: rgba(255,255,255,0.35);}
+.floating-diagonal:nth-child(3){width:40px;height:40px;animation-delay:4s;background: rgba(0,198,255,0.3);}
+.floating-diagonal:nth-child(4){width:60px;height:60px;animation-delay:6s;background: rgba(255,255,255,0.32);}
+.floating-diagonal:nth-child(5){width:80px;height:80px;animation-delay:1s;background: rgba(0,198,255,0.28);}
+
+@keyframes diagonalMove{
+  0% {transform: translate(0, 0);}
+  100% {transform: translate(120vw, 120vh);}
+}
+
+@keyframes fadeUp{
+  0%{opacity:0; transform:translateY(20px);}
+  100%{opacity:1; transform:translateY(0);}
+}
+
+/* ===== Secciones ===== */
+section{padding:80px 20px; max-width:1200px;margin:auto; position:relative;}
+section h2{text-align:center; font-size:2.5em; color:var(--color-primario); margin-bottom:50px;}
+
+/* ===== Onda ===== */
+.wave{position:relative;width:100%;height:80px;}
+.wave svg{display:block;width:100%;height:100%;}
+
+/* ===== Sobre mí Mejorado ===== */
+#about{background: linear-gradient(135deg, #0a0a0a, #111, #0d0d0d); border-radius:20px; margin-bottom:50px;}
+#about div{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:40px;}
+#about img{width:100%;border-radius:50%;border:4px solid var(--color-primario);box-shadow:0 10px 30px rgba(0,198,255,0.5);transition:transform 0.5s ease;cursor:pointer;}
+#about p{font-size:1.2em;line-height:1.6em;margin-bottom:20px;}
+#about ul{list-style:none; padding:0;}
+#about ul li{margin-bottom:5px;}
+
+/* ===== Servicios con iconos ===== */
+.services{display:flex; flex-wrap:wrap; gap:25px; justify-content:center;}
+.card{
+  background: linear-gradient(145deg,#111,#1a1a1a);
+  padding:25px; border-radius:20px;
+  flex:1 1 260px; box-shadow:0 5px 20px rgba(0,0,0,0.6);
+  transition: all 0.4s ease; overflow:hidden; position:relative;
+}
+.card:hover{
+  transform: translateY(-10px) scale(1.05);
+  box-shadow:0 15px 35px rgba(0,198,255,0.8);
+}
+.card h3{margin-top:0; color:#00c6ff;}
+.card p{margin-top:10px; font-size:1em; line-height:1.5em; color:#ccc;}
+.card i{font-size:2em; display:block; margin-bottom:10px;}
+
+/* ===== Portafolio profesional ===== */
+.portfolio{display:flex; flex-wrap:wrap; gap:25px; justify-content:center;}
+.portfolio .card{position:relative; overflow:hidden; border-radius:15px; transition:all 0.3s ease;}
+.portfolio .card img{width:100%; border-radius:15px; transition:transform 0.4s ease;}
+.portfolio .card:hover img{transform:scale(1.05);}
+.portfolio .card p{position:absolute; bottom:0; left:0; width:100%; background:rgba(0,0,0,0.6); padding:10px; margin:0; font-size:0.95em; border-bottom-left-radius:15px; border-bottom-right-radius:15px;}
+.portfolio .card a {display:block; color: inherit; text-decoration:none;}
+
+/* ===== Contacto Premium ===== */
+#contact form {
+  display:flex;
+  flex-direction:column;
+  gap:20px;
+  max-width:500px;
+  margin:auto;
+  background: linear-gradient(145deg,#111,#1a1a1a);
+  padding:30px;
+  border-radius:25px;
+  box-shadow:0 10px 30px rgba(0,198,255,0.5);
+  transition: all 0.4s ease;
+}
+#contact form:hover {box-shadow:0 15px 40px rgba(0,198,255,0.7);}
+#contact input, #contact textarea {
+  padding:15px 20px;
+  border-radius:15px;
+  border:none;
+  outline:none;
+  font-size:1em;
+  background: #111;
+  color:#fff;
+  transition: all 0.3s ease;
+}
+#contact input:focus, #contact textarea:focus {background: #0d0d0d; box-shadow:0 0 15px var(--color-secundario);}
+#contact input[type="submit"] {
+  background: linear-gradient(135deg,var(--color-primario),var(--color-secundario));
+  color:#fff;
+  font-weight:bold;
+  border-radius:50px;
+  padding:15px;
+  font-size:1.1em;
+  cursor:pointer;
+  transition:all 0.3s ease, transform 0.3s ease;
+}
+#contact input[type="submit"]:hover {transform: scale(1.05); box-shadow:0 0 20px var(--color-secundario);}
+
+/* ===== Burbujas Confirmación ===== */
+.response-bubble {
+  position: fixed;
+  bottom: 160px;
+  right: 30px;
+  background: linear-gradient(135deg,#007BFF,#00c6ff);
+  color: #fff;
+  padding: 15px 20px;
+  border-radius: 20px;
+  box-shadow: 0 5px 25px rgba(0,198,255,0.5);
+  opacity: 0;
+  transform: translateY(20px);
+  transition: all 0.5s ease;
+  z-index: 999;
+  max-width: 300px;
+  text-align: center;
+}
+.response-bubble.show {opacity: 1; transform: translateY(0px);}
+
+/* ===== Botón WhatsApp ===== */
+#whatsapp-btn{
+    position: fixed;
+    bottom: 100px;
+    right: 30px;
+    background:#25D366;
+    color:#fff;
+    width:60px;
+    height:60px;
+    border-radius:50%;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-size:28px;
+    box-shadow:0 5px 15px rgba(0,0,0,0.3);
+    text-decoration:none;
+    z-index:999;
+    transition: transform 0.3s ease;
+}
+#whatsapp-btn:hover{transform:scale(1.1);}
+
+/* ===== Footer ===== */
+footer{text-align:center; padding:50px 20px; background:#111;}
+
+/* ===== Scroll Anim ===== */
+.fade-scroll{opacity:0; transform:translateY(40px); transition: all 0.8s ease-out;}
+.fade-scroll.show{opacity:1; transform:translateY(0);}
+
+/* ===== Asistente Virtual ===== */
+#chat-btn{position:fixed; bottom:30px; right:30px; background:var(--color-secundario); border:none; border-radius:50%; width:60px; height:60px; cursor:pointer; box-shadow:0 5px 15px rgba(0,0,0,0.3); z-index:999; font-size:30px; color:#fff; display:flex; justify-content:center; align-items:center; transition:transform 0.3s ease;}
+#chat-btn:hover{transform:scale(1.1);}
+#chat-box{position:fixed; bottom:100px; right:30px; width:300px; max-height:400px; background:#111; border-radius:15px; box-shadow:0 5px 25px rgba(0,0,0,0.5); display:none; flex-direction:column; overflow:hidden; z-index:999;}
+#chat-header{background:var(--color-primario); padding:10px; text-align:center; font-weight:bold;}
+#chat-messages{flex:1; padding:10px; overflow-y:auto; color:#fff; font-size:0.95em;}
+#chat-options{display:flex; flex-direction:column; gap:8px; margin-top:10px;}
+#chat-options button{padding:8px; background:var(--color-secundario); color:#fff; border:none; border-radius:8px; cursor:pointer; transition:all 0.3s ease;}
+#chat-options button:hover{transform:scale(1.05);}
+
+/* ===== Responsive ===== */
+@media(max-width:768px){
+  #about div{flex-direction:column;text-align:center;}
+  .services,.portfolio{flex-direction:column;align-items:center;}
+  #chat-box{bottom:80px; right:15px; width:250px;}
+}
+</style>
+</head>
+<body>
+
+<header>
+<h1>Diseño Páginas Web Profesionales</h1>
+<p id="hero-subtitle">Crea tu presencia online con sitios modernos, seguros y adaptables a todos los dispositivos.</p>
+<p class="hero-slogan">Transformamos ideas en experiencias digitales.</p>
+<a href="#contact" class="btn-contact">Contáctame</a>
+
+<!-- Figuras flotantes diagonales -->
+<div class="floating-diagonal"></div>
+<div class="floating-diagonal"></div>
+<div class="floating-diagonal"></div>
+<div class="floating-diagonal"></div>
+<div class="floating-diagonal"></div>
+</header>
+
+<!-- Sobre mí -->
+<section id="about" class="fade-scroll">
+<h2>Sobre mí</h2>
+<div>
+  <div style="flex:1 1 250px; max-width:250px; perspective:1000px;">
+    <img src="images/yo.png" alt="Aldo Robles" 
+    onmousemove="this.style.transform='rotateY(' + (event.offsetX - 125)/10 + 'deg) rotateX(' + -(event.offsetY - 125)/10 + 'deg)';"
+    onmouseleave="this.style.transform='rotateY(0deg) rotateX(0deg)';">
+  </div>
+  <div style="flex:1 1 400px; max-width:600px;">
+    <p>Soy <strong>Aldo Robles</strong>, estudiante del séptimo semestre de la carrera en Informática con especialización en Mecatrónica en la Universidad de Guadalajara. Experiencia en atención al cliente y ventas en inglés y español en ambientes internacionales.</p>
+    <h3 style="color:var(--color-secundario);">Habilidades Técnicas:</h3>
+    <ul style="list-style:none; display:grid; grid-template-columns:repeat(2,1fr); gap:10px; font-size:1em;">
+      <li>💻 Creación de Páginas Web</li>
+      <li>🐍 Inicios en Python</li>
+      <li>💾 Programación en C y C++</li>
+      <li>📊 Office (Word, Excel, PowerPoint)</li>
+      <li>🎬 Edición de Video</li>
+      <li>🌐 Traducciones / Inglés avanzado (C1)</li>
+    </ul>
+    <h3 style="color:var(--color-secundario);">Competencias Personales:</h3>
+    <ul style="list-style:none; font-size:1em;">
+      <li>🗣 Comunicación efectiva y atención al cliente</li>
+      <li>✅ Responsabilidad y puntualidad</li>
+      <li>⚡ Adaptabilidad y capacidad para seguir instrucciones</li>
+    </ul>
+  </div>
+</div>
+</section>
+
+<div class="wave"><svg viewBox="0 0 1440 80"><path fill="#111" d="M0,32L80,53.3C160,75,320,117,480,117.3C640,117,800,75,960,53.3C1120,32,1280,32,1360,32L1440,32L1440,0L1360,0C1280,0,1120,0,960,0C800,0,640,0,480,0C320,0,160,0,80,0L0,0Z"></path></svg></div>
+
+<!-- Servicios -->
+<section id="services" class="fade-scroll">
+<h2>Servicios</h2>
+<div class="services">
+<div class="card"><i>🌐</i><h3>Diseño Web</h3><p>Creación de sitios modernos y adaptables para cualquier dispositivo.</p></div>
+<div class="card"><i>⚡</i><h3>SEO & Optimización</h3><p>Mejora la visibilidad de tu sitio y alcanza a más clientes.</p></div>
+<div class="card"><i>🎨</i><h3>UI / UX</h3><p>Interfaz atractiva y experiencia de usuario eficiente.</p></div>
+<div class="card"><i>🛠</i><h3>Mantenimiento Web</h3><p>Actualizaciones, backups y soporte continuo para tu sitio.</p></div>
+<div class="card"><i>🔒</i><h3>Seguridad Web</h3><p>Protección contra vulnerabilidades y ataques.</p></div>
+<div class="card"><i>🔗</i><h3>Integración de APIs</h3><p>Conecta tu sitio con herramientas y servicios externos.</p></div>
+</div>
+</section>
+
+<!-- Portafolio -->
+<section id="portfolio" class="fade-scroll">
+<h2>Portafolio</h2>
+<div class="portfolio">
+<a href="https://maryissais.carrd.co" target="_blank" class="card"><img src="images/proyecto1.png" alt="Proyecto 1"><p>Proyecto 1 - Página Web</p></a>
+<a href="https://oscarvillasenor.carrd.co" target="_blank" class="card"><img src="images/proyecto2.png" alt="Proyecto 2"><p>Proyecto 2 - Página Web</p></a>
+</div>
+</section>
+
+<!-- Contacto -->
+<section id="contact" class="fade-scroll">
+<h2>Contáctame</h2>
+<form id="contact-form" action="https://formspree.io/f/xjkpbywe" method="POST">
+<input type="text" name="name" placeholder="Nombre completo" required>
+<input type="email" name="email" placeholder="Correo electrónico" required>
+<input type="tel" name="phone" placeholder="Teléfono" required>
+<textarea name="message" placeholder="Escribe tu mensaje" rows="5" required></textarea>
+<input type="submit" value="Enviar">
+<div id="form-response" class="response-bubble"></div>
+</form>
+</section>
+
+<!-- Botón WhatsApp -->
+<a href="https://wa.me/523328874643" target="_blank" id="whatsapp-btn">💬</a>
+
+<!-- Asistente Virtual -->
+<button id="chat-btn">💬</button>
+<div id="chat-box">
+<div id="chat-header">Asistente Virtual</div>
+<div id="chat-messages"></div>
+<div id="chat-options">
+<button data-action="about">Sobre mí</button>
+<button data-action="services">Servicios</button>
+<button data-action="portfolio">Portafolio</button>
+<button data-action="contact">Contacto</button>
+</div>
+</div>
+
+<footer class="fade-scroll">
+<p>© 2025 Aldo Robles. Todos los derechos reservados.</p>
+</footer>
+
+<script>
+// Scroll anim
+const faders=document.querySelectorAll('.fade-scroll');
+const appearOptions={threshold:0.2};
+const appearOnScroll=new IntersectionObserver((entries,appearOnScroll)=>{
+entries.forEach(entry=>{if(!entry.isIntersecting){return;} entry.target.classList.add('show'); appearOnScroll.unobserve(entry.target);});
+},appearOptions);
+faders.forEach(fader=>{appearOnScroll.observe(fader);});
+
+// Chat
+const chatBtn=document.getElementById('chat-btn');
+const chatBox=document.getElementById('chat-box');
+const chatMessages=document.getElementById('chat-messages');
+const options=document.querySelectorAll('#chat-options button');
+chatBtn.addEventListener('click',()=>{chatBox.style.display=(chatBox.style.display==='flex')?'none':'flex';});
+options.forEach(btn=>{
+    btn.addEventListener('click',()=>{
+        const action=btn.getAttribute('data-action'); let message='';
+        if(action==='about') message='Soy Aldo Robles, desarrollador web especializado en sitios modernos y adaptables.';
+        if(action==='services') message='Ofrezco Diseño Web, SEO, Mantenimiento, UI/UX, Seguridad Web, Frontend, Backend, APIs, Landing Pages y Soporte Técnico.';
+        if(action==='portfolio') message='Puedes ver algunos de mis proyectos destacados en la sección Portafolio.';
+        if(action==='contact') message='Para cotizaciones y consultas, completa el formulario en la sección de contacto.';
+        chatMessages.innerHTML+=`<div style="margin:5px 0;">Asistente: ${message}</div>`;
+        chatMessages.scrollTop=chatMessages.scrollHeight;
+        if(action==='about') document.getElementById('about').scrollIntoView({behavior:'smooth'});
+        if(action==='services') document.getElementById('services').scrollIntoView({behavior:'smooth'});
+        if(action==='portfolio') document.getElementById('portfolio').scrollIntoView({behavior:'smooth'});
+        if(action==='contact') document.getElementById('contact').scrollIntoView({behavior:'smooth'});
+    });
+});
+
+// Form
+const form=document.getElementById('contact-form');
+const responseBubble=document.getElementById('form-response');
+form.addEventListener('submit',function(e){
+e.preventDefault();
+const formData=new FormData(form);
+fetch(form.action,{method:'POST',body:formData,headers:{'Accept':'application/json'}})
+.then(response=>{if(response.ok){responseBubble.textContent="¡Gracias! Tu mensaje fue enviado correctamente.";responseBubble.classList.add('show');form.reset();setTimeout(()=>{responseBubble.classList.remove('show');},4000);}else{responseBubble.textContent="Ups, hubo un error. Intenta nuevamente.";responseBubble.classList.add('show');setTimeout(()=>{responseBubble.classList.remove('show');},4000);}}).catch(()=>{responseBubble.textContent="Ups, hubo un error. Intenta nuevamente.";responseBubble.classList.add('show');setTimeout(()=>{responseBubble.classList.remove('show');},4000);});
+});
+</script>
+</body>
+</html>
